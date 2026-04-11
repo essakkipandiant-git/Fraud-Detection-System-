@@ -1,5 +1,7 @@
 # Neural Nexus — Real-Time Financial Fraud Detection System
 
+**LIVE DEMO** : - https://fraud-detection-system-5yd0.onrender.com/
+
 **Neural Nexus** is a premium, production-ready hybrid fraud detection platform built for the NeoFuture 2026 Hackathon. It evaluates real-time financial transactions, providing instantaneous risk scoring, behavioral anomaly detection, and cross-border threat monitoring.
 
 ![Neural Nexus Application Overview](https://img.shields.io/badge/Status-Active-success) ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg) ![Flask](https://img.shields.io/badge/Framework-Flask%20%7C%20JS-lightgrey.svg)

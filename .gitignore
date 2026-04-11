@@ -1,1 +1,4 @@
 creditcard.csv
+
+__pycache__/
+neural_nexus.db

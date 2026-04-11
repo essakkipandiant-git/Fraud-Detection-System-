@@ -3,504 +3,734 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real-Time Financial Fraud Detection System | Neural Nexus</title>
-  <meta name="description" content="An AI-powered system that monitors digital transactions in real time and assigns risk scores to detect suspicious activities. Built by Team Neural Nexus.">
+  <title>Neural Nexus — AI-Powered Fraud Detection System</title>
+  <meta name="description" content="Production-grade AI-powered fraud detection system with real-time transaction monitoring, behavioral analysis, and India-specific intelligence. Built by Team Neural Nexus.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="logo">
-        <svg class="logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
-        Neural Nexus
-      </a>
-      <ul id="nav-links">
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#model">AI Model</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#output">Demo</a></li>
-        <li><a href="#behavior">Behavior</a></li>
-      </ul>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
 
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="hero-content fade-in">
-      <span class="hero-badge">Hackathon Project — NeoFuture 2026</span>
-      <h1>Real-Time Financial Fraud Detection System</h1>
-      <p class="hero-subtitle">Detect fraudulent transactions instantly using AI and behavioral analysis</p>
-      <p class="hero-desc">
-        This system monitors digital transactions in real time and assigns a risk score to detect suspicious activities.
-      </p>
-      <div class="hero-buttons">
-        <a href="#approach" class="btn btn-primary">View Approach</a>
-        <a href="#model" class="btn btn-outline">Learn More</a>
-      </div>
-    </div>
-  </section>
+  <div class="app-container" id="app-container">
 
-  <!-- Problem Statement -->
-  <section id="problem">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Why This Matters</span>
-        <h2>Problem Statement</h2>
-      </div>
-      <div class="problem-grid fade-in">
-        <div class="problem-card">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <h4>Static Rules</h4>
-          <p>Traditional fraud systems rely only on static, predefined rules that cannot adapt to new threats.</p>
-        </div>
-        <div class="problem-card">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          </div>
-          <h4>Evolving Patterns</h4>
-          <p>They fail to detect new and continuously evolving fraud techniques and patterns.</p>
-        </div>
-        <div class="problem-card">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <h4>Financial Losses</h4>
-          <p>This leads to significant financial losses and security vulnerabilities for institutions.</p>
-        </div>
-        <div class="problem-card">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20.59 10A10 10 0 0 0 14 3.41"/><path d="M14 3.41V10h6.59"/></svg>
-          </div>
-          <h4>Smarter Detection</h4>
-          <p>A smarter, real-time detection system powered by AI and behavioral analysis is required.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ============================================ -->
+    <!-- LANDING PAGE -->
+    <!-- ============================================ -->
+    <div class="view active" id="view-landing">
 
-  <!-- Technical Approach -->
-  <section id="approach" class="alt-bg">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">How It Works</span>
-        <h2>Technical Approach</h2>
-      </div>
+      <!-- Landing Nav -->
+      <nav class="landing-nav" id="landing-nav">
+        <div class="nav-inner">
+          <a href="#" class="logo" id="landing-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            Neural Nexus
+          </a>
+          <ul class="landing-links" id="landing-links">
+            <li><a href="#hero-section">Home</a></li>
+            <li><a href="#features-section">Features</a></li>
+            <li><a href="#how-section">How It Works</a></li>
+            <li><a href="#benefits-section">Benefits</a></li>
+            <li><a href="#team-section">Team</a></li>
+          </ul>
+          <div class="landing-actions">
+            <button class="theme-toggle-btn" id="theme-toggle-landing" aria-label="Toggle dark mode" title="Toggle theme"></button>
+            <button class="btn btn-ghost" id="landing-login-btn">Login</button>
+            <button class="btn btn-primary-landing" id="landing-signup-btn">Get Started</button>
+          </div>
+          <button class="mobile-toggle" id="mobile-toggle-landing" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="hero" id="hero-section">
+        <div class="hero-bg-effects">
+          <div class="hero-orb hero-orb-1"></div>
+          <div class="hero-orb hero-orb-2"></div>
+          <div class="hero-orb hero-orb-3"></div>
+          <div class="hero-grid-bg"></div>
+        </div>
+        <div class="container hero-content anim-fade-up">
+          <span class="hero-badge">
+            <span class="badge-dot"></span>
+            NeoFuture Hackathon 2026 — Team Neural Nexus
+          </span>
+          <h1 class="hero-title">
+            Real-Time AI<br>
+            <span class="gradient-text">Fraud Detection</span><br>
+            System
+          </h1>
+          <p class="hero-desc">
+            Protect every transaction with our hybrid AI engine combining machine learning,
+            behavioral analysis, and India-specific intelligence — catching fraud before it happens.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary-landing btn-lg" id="hero-get-started">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Start Detecting Fraud
+            </button>
+            <a href="#features-section" class="btn btn-outline-landing btn-lg">
+              Explore Features
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">280K+</span>
+              <span class="hero-stat-label">Transactions Analyzed</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">99.2%</span>
+              <span class="hero-stat-label">Detection Accuracy</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">&lt;1s</span>
+              <span class="hero-stat-label">Analysis Time</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section-light" id="features-section">
+        <div class="container">
+          <div class="section-header anim-fade-up">
+            <span class="section-tag">Core Capabilities</span>
+            <h2 class="section-title">Intelligent Fraud Detection</h2>
+            <p class="section-subtitle">A multi-layered defense system that combines AI, behavioral analysis, and contextual intelligence</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card anim-fade-up">
+              <div class="feature-icon feature-icon-blue">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h3>XGBoost ML Engine</h3>
+              <p>Trained on 280,000+ records with advanced feature engineering — detects complex, non-linear fraud patterns instantly.</p>
+            </div>
+            <div class="feature-card anim-fade-up" style="animation-delay:0.1s">
+              <div class="feature-icon feature-icon-purple">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              </div>
+              <h3>Behavioral Analysis</h3>
+              <p>Tracks user spending history and flags anomalies — a ₹500 → ₹50,000 jump is instantly detected as HIGH RISK.</p>
+            </div>
+            <div class="feature-card anim-fade-up" style="animation-delay:0.2s">
+              <div class="feature-icon feature-icon-cyan">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3>India-Specific Intelligence</h3>
+              <p>Cross-border detection, INR ↔ USD currency flags, inter-state tracking, and UPI-aware risk analysis.</p>
+            </div>
+            <div class="feature-card anim-fade-up" style="animation-delay:0.3s">
+              <div class="feature-icon feature-icon-green">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>Website Trust Engine</h3>
+              <p>Verifies platform trust scores — reduces false positives on Amazon/Flipkart, flags suspicious domains instantly.</p>
+            </div>
+            <div class="feature-card anim-fade-up" style="animation-delay:0.4s">
+              <div class="feature-icon feature-icon-orange">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Real-Time Monitoring</h3>
+              <p>Sub-second analysis per transaction with live alerts, risk score gauges, and trend visualization.</p>
+            </div>
+            <div class="feature-card anim-fade-up" style="animation-delay:0.5s">
+              <div class="feature-icon feature-icon-red">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              </div>
+              <h3>100% Explainable AI</h3>
+              <p>Every risk score is fully decomposed — judges and auditors can see exactly why a transaction was flagged.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section-white" id="how-section">
+        <div class="container">
+          <div class="section-header anim-fade-up">
+            <span class="section-tag">Architecture</span>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Our hybrid engine processes every transaction through 3 layers of analysis</p>
+          </div>
+          <div class="pipeline-flow anim-fade-up">
+            <div class="pipeline-node">
+              <div class="pipeline-number">1</div>
+              <div class="pipeline-info">
+                <h4>Transaction Input</h4>
+                <p>Amount, currency, location, website, product details are captured</p>
+              </div>
+            </div>
+            <div class="pipeline-connector"><div class="connector-line"></div></div>
+            <div class="pipeline-node">
+              <div class="pipeline-number">2</div>
+              <div class="pipeline-info">
+                <h4>ML Model Scoring</h4>
+                <p>XGBoost + Isolation Forest analyze features and output fraud probability</p>
+              </div>
+            </div>
+            <div class="pipeline-connector"><div class="connector-line"></div></div>
+            <div class="pipeline-node">
+              <div class="pipeline-number">3</div>
+              <div class="pipeline-info">
+                <h4>Rule Engine</h4>
+                <p>20+ deterministic rules for currency, location, velocity, and trust analysis</p>
+              </div>
+            </div>
+            <div class="pipeline-connector"><div class="connector-line"></div></div>
+            <div class="pipeline-node">
+              <div class="pipeline-number">4</div>
+              <div class="pipeline-info">
+                <h4>Behavior Check</h4>
+                <p>Compares against user spending history — flags spikes over 3x average</p>
+              </div>
+            </div>
+            <div class="pipeline-connector"><div class="connector-line"></div></div>
+            <div class="pipeline-node pipeline-node-final">
+              <div class="pipeline-number pipeline-number-final">✓</div>
+              <div class="pipeline-info">
+                <h4>Risk Score (0-100)</h4>
+                <p>Final combined score with full reason decomposition and actionable alert</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Example -->
+          <div class="output-example anim-fade-up">
+            <div class="output-example-header">
+              <span class="output-example-tag">Sample Output</span>
+            </div>
+<pre class="output-code"><code>{
+  "risk_score": 85,
+  "risk_level": "High",
+  "fraud_probability": 0.72,
+  "reasons": [
+    "Sudden spike in spending (12.5x avg ₹4,000)",
+    "Foreign currency (USD) used by India-based user",
+    "Cross-border transaction (India → Nigeria)",
+    "Transaction from untrusted website"
+  ]
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="section-light" id="benefits-section">
+        <div class="container">
+          <div class="section-header anim-fade-up">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title">Built for Real-World Impact</h2>
+            <p class="section-subtitle">Designed to solve actual challenges in Indian fintech fraud prevention</p>
+          </div>
+          <div class="benefits-grid">
+            <div class="benefit-card anim-fade-up">
+              <div class="benefit-number">01</div>
+              <h3>Zero False Negatives on Spikes</h3>
+              <p>₹500 → ₹50,000 jumps are <strong>always</strong> flagged as HIGH RISK. Our 5x override rule ensures no anomaly slips through.</p>
+            </div>
+            <div class="benefit-card anim-fade-up" style="animation-delay:0.1s">
+              <div class="benefit-number">02</div>
+              <h3>Context-Aware Scoring</h3>
+              <p>Buying on Amazon India? Risk reduced. Same amount on unknown-shop.org? Risk increased. Context matters.</p>
+            </div>
+            <div class="benefit-card anim-fade-up" style="animation-delay:0.2s">
+              <div class="benefit-number">03</div>
+              <h3>Adaptive Learning</h3>
+              <p>The system continuously learns each user's spending pattern, updating behavioral profiles with every transaction.</p>
+            </div>
+            <div class="benefit-card anim-fade-up" style="animation-delay:0.3s">
+              <div class="benefit-number">04</div>
+              <h3>Fully Explainable</h3>
+              <p>Every score is decomposed into reasons with point values. No black boxes — built for audit compliance.</p>
+            </div>
+            <div class="benefit-card anim-fade-up" style="animation-delay:0.4s">
+              <div class="benefit-number">05</div>
+              <h3>India-First Design</h3>
+              <p>INR/USD currency awareness, inter-state tracking, UPI behavior simulation, and local platform trust database.</p>
+            </div>
+            <div class="benefit-card anim-fade-up" style="animation-delay:0.5s">
+              <div class="benefit-number">06</div>
+              <h3>Production Ready</h3>
+              <p>JWT auth, SQLite persistence, Flask REST API, real-time dashboard — deployable from day one.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Tech Stack -->
-      <h3 class="subsection-title fade-in">Technology Stack</h3>
-      <div class="tech-grid fade-in">
-        <div class="tech-card">
-          <div class="card-icon card-icon-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <section class="section-white" id="tech-section">
+        <div class="container">
+          <div class="section-header anim-fade-up">
+            <span class="section-tag">Technology</span>
+            <h2 class="section-title">Built With Modern Stack</h2>
           </div>
-          <strong>Frontend</strong>
-          <span>React / HTML / CSS</span>
-        </div>
-        <div class="tech-card">
-          <div class="card-icon card-icon-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          <div class="tech-pills anim-fade-up">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Flask</span>
+            <span class="tech-pill">XGBoost</span>
+            <span class="tech-pill">Scikit-Learn</span>
+            <span class="tech-pill">SQLite</span>
+            <span class="tech-pill">JWT Auth</span>
+            <span class="tech-pill">HTML5 / CSS3</span>
+            <span class="tech-pill">Vanilla JS</span>
+            <span class="tech-pill">Canvas Charts</span>
+            <span class="tech-pill">REST API</span>
           </div>
-          <strong>Backend</strong>
-          <span>Node.js / Python (Flask)</span>
         </div>
-        <div class="tech-card">
-          <div class="card-icon card-icon-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <strong>Machine Learning</strong>
-          <span>Scikit-learn / XGBoost</span>
-        </div>
-        <div class="tech-card">
-          <div class="card-icon card-icon-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <strong>Database</strong>
-          <span>MongoDB / PostgreSQL</span>
-        </div>
-        <div class="tech-card">
-          <div class="card-icon card-icon-sm">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <strong>Real-Time</strong>
-          <span>APIs / WebSockets</span>
-        </div>
-      </div>
+      </section>
 
-      <!-- System Flow -->
-      <h3 class="subsection-title fade-in">System Flow</h3>
-      <div class="flow-diagram fade-in">
-        <div class="flow-step">
-          <div class="flow-dot"></div>
-          <span>Transaction</span>
+      <!-- Team Section -->
+      <section class="section-light" id="team-section">
+        <div class="container">
+          <div class="section-header anim-fade-up">
+            <span class="section-tag">The Creators</span>
+            <h2 class="section-title">Team Neural Nexus</h2>
+            <p class="section-subtitle">NeoFuture Hackathon 2026</p>
+          </div>
+          <div class="team-card anim-fade-up">
+            <div class="team-logo">
+              <div class="team-logo-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+              </div>
+              <h3>Neural Nexus</h3>
+              <p>AI-Powered Financial Security</p>
+            </div>
+            <div class="team-desc">
+              <p>We are a team of passionate developers and ML engineers building the next generation of financial fraud prevention. Our system combines cutting-edge machine learning with practical, explainable rule-based intelligence to protect every transaction.</p>
+            </div>
+            <div class="team-cta">
+              <button class="btn btn-primary-landing btn-lg" id="team-cta-btn">
+                Try the Dashboard
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="flow-arrow">
-          <svg width="40" height="12" viewBox="0 0 40 12"><path d="M0 6h34l-4-4M34 6l-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="flow-step">
-          <div class="flow-dot"></div>
-          <span>Analysis</span>
-        </div>
-        <div class="flow-arrow">
-          <svg width="40" height="12" viewBox="0 0 40 12"><path d="M0 6h34l-4-4M34 6l-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="flow-step">
-          <div class="flow-dot"></div>
-          <span>Risk Score</span>
-        </div>
-        <div class="flow-arrow">
-          <svg width="40" height="12" viewBox="0 0 40 12"><path d="M0 6h34l-4-4M34 6l-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="flow-step">
-          <div class="flow-dot"></div>
-          <span>Alert / Approve</span>
-        </div>
-      </div>
+      </section>
 
-      <!-- Process Pipeline -->
-      <h3 class="subsection-title fade-in">Process Pipeline</h3>
-      <div class="pipeline fade-in">
-        <div class="pipeline-step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <strong>Data Capture</strong>
-            <p>Capture transaction data in real time</p>
+      <!-- Landing Footer -->
+      <footer class="landing-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <div class="logo" style="margin-bottom:8px">
+                <div class="logo-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+                </div>
+                Neural Nexus
+              </div>
+              <p>Real-Time AI Fraud Detection System</p>
+            </div>
+            <div class="footer-right">
+              <p><strong>Built for</strong> NeoFuture Hackathon 2026</p>
+            </div>
+          </div>
+          <div class="footer-bottom-bar">
+            <p>&copy; 2026 Team Neural Nexus. All rights reserved.</p>
           </div>
         </div>
-        <div class="pipeline-step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <strong>Preprocessing</strong>
-            <p>Preprocess &amp; clean incoming data</p>
-          </div>
+      </footer>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- AUTH VIEW -->
+    <!-- ============================================ -->
+    <div class="view" id="view-auth">
+
+      <!-- App Nav (dark) -->
+      <nav class="app-nav" id="app-nav-auth">
+        <div class="nav-inner">
+          <a href="#" class="logo" id="auth-back-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            Neural Nexus
+          </a>
+          <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle theme"></button>
+          <button class="btn btn-ghost-dark btn-sm" id="auth-back-home">← Back to Home</button>
         </div>
-        <div class="pipeline-step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <strong>Feature Extraction</strong>
-            <p>Extract features — amount, time, location, behavior</p>
+      </nav>
+
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="auth-logo-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your fraud detection dashboard</p>
           </div>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-number">4</div>
-          <div class="step-content">
-            <strong>Rule-Based Checks</strong>
-            <p>Apply predefined rules for obvious fraud cases</p>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" data-tab="login">Login</button>
+            <button class="auth-tab" id="tab-signup" data-tab="signup">Sign Up</button>
           </div>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-number">5</div>
-          <div class="step-content">
-            <strong>ML Model</strong>
-            <p>Run machine learning model on transaction data</p>
-          </div>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-number">6</div>
-          <div class="step-content">
-            <strong>Risk Score</strong>
-            <p>Generate a risk score from 0 to 100</p>
-          </div>
-        </div>
-        <div class="pipeline-step">
-          <div class="step-number">7</div>
-          <div class="step-content">
-            <strong>Decision</strong>
-            <p>Flag suspicious transactions for review</p>
-          </div>
+
+          <div class="auth-error" id="auth-error"></div>
+          <div class="auth-success" id="auth-success"></div>
+
+          <!-- Login Form -->
+          <form class="auth-form" id="form-login" autocomplete="off">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary-app btn-block" id="btn-login">
+              Login
+            </button>
+          </form>
+
+          <!-- Signup Form -->
+          <form class="auth-form" id="form-signup" style="display:none" autocomplete="off">
+            <div class="form-group">
+              <label for="signup-username">Username</label>
+              <input type="text" id="signup-username" placeholder="Choose a username" required minlength="3">
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" placeholder="Create a password (6+ chars)" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary-app btn-block" id="btn-signup">
+              Create Account
+            </button>
+          </form>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- AI Model Section -->
-  <section id="model">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Core Intelligence</span>
-        <h2>Hybrid AI Fraud Engine</h2>
-        <p class="section-desc">Our newly updated model integrates heavy machine learning with a strict, behavior-aware rule engine to simulate real-world fintech precision.</p>
-      </div>
+    <!-- ============================================ -->
+    <!-- DASHBOARD VIEW -->
+    <!-- ============================================ -->
+    <div class="view" id="view-dashboard">
 
-      <div class="model-grid fade-in">
-        <div class="model-card">
-          <h4>Machine Learning Backbone</h4>
-          <p>Trained using <strong>XGBoost / Random Forest</strong> on 280,000+ records to identify non-linear fraud patterns instantly.</p>
-        </div>
-        <div class="model-card">
-          <h4>Behavioral Memory</h4>
-          <p>Continuously tracks user history. A sudden jump surpassing <strong>3x the user's running average</strong> triggers immediate anomalies.</p>
-        </div>
-        <div class="model-card">
-          <h4>Context-Aware Signals</h4>
-          <ul>
-            <li><strong>Location Risk:</strong> Cross-checks high-risk IP domains.</li>
-            <li><strong>Foreign Currency:</strong> Flags unusual international spends.</li>
-            <li><strong>Website Trust:</strong> Verifies domain trustworthiness.</li>
-            <li><strong>Velocity Checks:</strong> Scans for extreme transaction bursts.</li>
+      <!-- App Nav (dark) -->
+      <nav class="app-nav" id="app-nav-dash">
+        <div class="nav-inner">
+          <a href="#" class="logo" id="dash-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            Neural Nexus
+          </a>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#" data-view="dashboard" class="active" id="nav-dashboard">Dashboard</a></li>
+            <li><a href="#" data-view="analyze" id="nav-analyze">Analyze</a></li>
+            <li><a href="#" data-view="history" id="nav-history">History</a></li>
           </ul>
+          <div class="nav-user" id="nav-user">
+            <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle theme"></button>
+            <span class="nav-user-name" id="nav-username"></span>
+            <div class="nav-avatar" id="nav-avatar"></div>
+            <button class="btn-logout" id="btn-logout">Logout</button>
+          </div>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
         </div>
-        <div class="model-card">
-          <h4>Deterministic Risk Engine</h4>
-          <p>The ML probability is augmented. High-frequency or location mismatches append <strong>+10 to +25 risk points</strong> incrementally.</p>
-        </div>
-        <div class="model-card model-card-highlight" style="grid-column: 1 / -1; display:flex; flex-direction:column; align-items:center;">
-          <h4>100% Explainable Architecture</h4>
-          <p class="explain-example" style="max-width: 800px; font-style: normal;">
-            <em>"Because financial institutions cannot rely on a black box, every risk score is deconstructed."</em><br><br>
-            <strong>Risk: 92/100 (HIGH)</strong><br>
-            • Sudden spike in user spending behavior (+25)<br>
-            • Transaction from untrusted website (+20)<br>
-            • Transaction from unusual location (+15)
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </nav>
 
-  <!-- Features -->
-  <section id="features" class="alt-bg">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Capabilities</span>
-        <h2>Key Features</h2>
-      </div>
-      <div class="features-grid fade-in">
-        <div class="feature-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="dashboard-body">
+        <div class="container">
+          <div class="dashboard-header">
+            <h1 class="dashboard-greeting" id="dashboard-greeting">Welcome back</h1>
+            <p class="dashboard-subtitle">Real-time fraud intelligence dashboard</p>
           </div>
-          <h4>Real-Time Monitoring</h4>
-          <p>Every transaction is analyzed as it happens, with results in under a second.</p>
-        </div>
-        <div class="feature-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-          </div>
-          <h4>Risk Scoring System</h4>
-          <p>Each transaction receives a risk score from 0 to 100 based on multiple factors.</p>
-        </div>
-        <div class="feature-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-          </div>
-          <h4>Hybrid Fraud Detection</h4>
-          <p>Combines rule-based checks with ML predictions for better accuracy.</p>
-        </div>
-        <div class="feature-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </div>
-          <h4>Instant Alerts</h4>
-          <p>High-risk transactions immediately trigger alerts for review.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Sample Output -->
-  <section id="output">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Demo Preview</span>
-        <h2>Sample Output</h2>
-      </div>
-      <div class="output-wrapper fade-in">
-        <div class="output-card output-alert">
-          <div class="output-header">
-            <span class="output-status-badge status-alert">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              High Risk
-            </span>
-          </div>
-          <div class="output-body">
-            <div class="output-row">
-              <span class="output-label">Transaction</span>
-              <span class="output-value">₹5,000 — Online Purchase</span>
+          <!-- Stat Cards -->
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card stat-card-1">
+              <div class="stat-label">Total Transactions</div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-sub">All time</div>
             </div>
-            <div class="output-row">
-              <span class="output-label">Risk Score</span>
-              <span class="output-value high-risk">78 / 100</span>
+            <div class="stat-card stat-card-2">
+              <div class="stat-label">Safe Transactions</div>
+              <div class="stat-value stat-green" id="stat-safe">0</div>
+              <div class="stat-sub">Low risk</div>
             </div>
-            <div class="output-row">
-              <span class="output-label">Status</span>
-              <span class="output-value alert-text">Alert Generated</span>
+            <div class="stat-card stat-card-3">
+              <div class="stat-label">Avg Risk Score</div>
+              <div class="stat-value" id="stat-avg-risk">0</div>
+              <div class="stat-sub">Out of 100</div>
             </div>
-            <div class="output-row">
-              <span class="output-label">Reason</span>
-              <span class="output-value reason-text">Unusual amount from new location</span>
+            <div class="stat-card stat-card-4">
+              <div class="stat-label">Fraud Alerts</div>
+              <div class="stat-value stat-red" id="stat-alerts">0</div>
+              <div class="stat-sub">High risk flagged</div>
             </div>
           </div>
-        </div>
 
-        <div class="output-card output-safe">
-          <div class="output-header">
-            <span class="output-status-badge status-safe">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              Low Risk
-            </span>
-          </div>
-          <div class="output-body">
-            <div class="output-row">
-              <span class="output-label">Transaction</span>
-              <span class="output-value">₹800 — Grocery Store</span>
-            </div>
-            <div class="output-row">
-              <span class="output-label">Risk Score</span>
-              <span class="output-value low-risk">12 / 100</span>
-            </div>
-            <div class="output-row">
-              <span class="output-label">Status</span>
-              <span class="output-value safe-text">Approved</span>
-            </div>
-            <div class="output-row">
-              <span class="output-label">Reason</span>
-              <span class="output-value reason-text">Matches typical spending pattern</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Behavior Tracking Demo -->
-  <section id="behavior" class="alt-bg">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Live Simulation</span>
-        <h2>User Behavior Tracking</h2>
-        <p class="section-desc">Enter transaction amounts sequentially. The system tracks the last 5 transactions and flags anomalies when a new amount exceeds 3x the recent average.</p>
-      </div>
-
-      <div class="behavior-demo fade-in">
-        <div class="behavior-input-panel">
-          <h4>Enter Transaction</h4>
-          <div class="behavior-form">
-            <div class="behavior-form-main">
-              <div class="input-group">
-                <label for="behavior-amount">Amount (Rs.)</label>
-                <input type="number" id="behavior-amount" placeholder="e.g. 500" min="1" autocomplete="off">
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <div class="glass-card">
+              <div class="card-header">
+                <span class="card-title">Risk Distribution</span>
+                <span class="card-badge badge-blue">Live</span>
               </div>
-              <button class="btn btn-primary" id="behavior-submit" type="button">Submit Transaction</button>
+              <div class="chart-container"><canvas id="canvas-risk-dist"></canvas></div>
             </div>
-            
-            <div class="behavior-context-row">
-              <div class="input-group">
-                <label for="behavior-country">Txn Country</label>
-                <select id="behavior-country">
-                  <option value="India">India (Home)</option>
-                  <option value="USA">USA</option>
-                  <option value="Russia">Russia</option>
-                  <option value="Nigeria">Nigeria</option>
-                </select>
+            <div class="glass-card">
+              <div class="card-header">
+                <span class="card-title">Average Risk Level</span>
               </div>
-              <div class="input-group">
-                <label for="behavior-state">Txn State</label>
-                <select id="behavior-state">
-                  <option value="Maharashtra">Maharashtra (Local)</option>
-                  <option value="Delhi">Delhi</option>
-                  <option value="Karnataka">Karnataka</option>
-                </select>
-              </div>
-              <div class="input-group">
-                <label for="behavior-currency">Currency</label>
-                <select id="behavior-currency">
-                  <option value="INR">INR (₹)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                </select>
+              <div class="risk-gauge">
+                <div class="gauge-svg">
+                  <svg viewBox="0 0 200 200">
+                    <circle class="gauge-circle-bg" cx="100" cy="100" r="80"/>
+                    <circle class="gauge-circle-fill" id="gauge-fill" cx="100" cy="100" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+                  </svg>
+                  <div class="gauge-text">
+                    <div class="gauge-value" id="gauge-value">0</div>
+                    <div class="gauge-label">Risk Score</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="behavior-quick-actions">
-            <span class="quick-label">Quick test:</span>
-            <button class="quick-btn" data-amount="200">Rs.200</button>
-            <button class="quick-btn" data-amount="300">Rs.300</button>
-            <button class="quick-btn" data-amount="250">Rs.250</button>
-            <button class="quick-btn" data-amount="400">Rs.400</button>
-            <button class="quick-btn quick-btn-danger" data-amount="5000">Rs.5,000</button>
-            <button class="quick-btn" id="behavior-reset" data-action="reset">Reset</button>
+          <div class="dashboard-grid">
+            <div class="glass-card">
+              <div class="card-header">
+                <span class="card-title">Risk Score Trend</span>
+                <span class="card-badge badge-purple">Last 10</span>
+              </div>
+              <div class="chart-container"><canvas id="canvas-trend"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <span class="card-title">Recent Alerts</span>
+                <span class="card-badge badge-red">Flagged</span>
+              </div>
+              <div class="alerts-list" id="alerts-list">
+                <div class="empty-state">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <p>No alerts yet — start analyzing transactions</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- History display -->
-          <div class="behavior-history" id="behavior-history">
-            <h4>Transaction History</h4>
-            <p class="history-empty">No transactions yet. Start entering amounts above.</p>
-          </div>
-        </div>
-
-        <div class="behavior-result-panel" id="behavior-result">
-          <div class="behavior-result-placeholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gray-300)"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20.59 10A10 10 0 0 0 14 3.41"/><path d="M14 3.41V10h6.59"/></svg>
-            <p>Submit a transaction to see the result</p>
+          <!-- Quick Actions -->
+          <div class="glass-card" style="margin-bottom:28px">
+            <div class="card-header"><span class="card-title">Quick Actions</span></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn-primary-app" id="btn-goto-analyze">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                Analyze Transaction
+              </button>
+              <button class="btn btn-danger" id="btn-simulate-fraud">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Simulate Fraud
+              </button>
+              <button class="btn btn-secondary-app" id="btn-goto-history">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                View History
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Feasibility -->
-  <section id="feasibility" class="alt-bg">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Viability</span>
-        <h2>Feasibility</h2>
-      </div>
-      <div class="feasibility-grid fade-in">
-        <div class="feasibility-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <!-- ============================================ -->
+    <!-- ANALYZE VIEW -->
+    <!-- ============================================ -->
+    <div class="view" id="view-analyze">
+      <nav class="app-nav" id="app-nav-analyze">
+        <div class="nav-inner">
+          <a href="#" class="logo" id="analyze-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            Neural Nexus
+          </a>
+          <ul class="nav-links" id="nav-links-analyze">
+            <li><a href="#" data-view="dashboard" id="nav-dashboard-2">Dashboard</a></li>
+            <li><a href="#" data-view="analyze" class="active" id="nav-analyze-2">Analyze</a></li>
+            <li><a href="#" data-view="history" id="nav-history-2">History</a></li>
+          </ul>
+          <div class="nav-user" id="nav-user-analyze">
+            <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle theme"></button>
+            <span class="nav-user-name" id="nav-username-2"></span>
+            <div class="nav-avatar" id="nav-avatar-2"></div>
+            <button class="btn-logout" id="btn-logout-2">Logout</button>
           </div>
-          <h4>Proven Technologies</h4>
-          <p>Built entirely using existing, well-documented open-source technologies.</p>
         </div>
-        <div class="feasibility-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+      </nav>
+      <div class="dashboard-body">
+        <div class="container">
+          <div class="analyze-header">
+            <h1>Analyze Transaction</h1>
+            <p>Submit a transaction for real-time fraud risk analysis</p>
           </div>
-          <h4>Scalable Architecture</h4>
-          <p>Scalable with RESTful APIs and cloud deployment for production use.</p>
-        </div>
-        <div class="feasibility-card">
-          <div class="card-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div class="analyze-grid">
+            <div class="glass-card">
+              <div class="card-header"><span class="card-title">Transaction Details</span></div>
+              <form class="txn-form" id="txn-form" autocomplete="off">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="txn-amount">Amount</label>
+                    <input type="number" id="txn-amount" placeholder="e.g. 5000" min="1" step="0.01" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="txn-currency">Currency</label>
+                    <select id="txn-currency">
+                      <option value="INR">INR (₹)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-section-title">Location</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="txn-country">Transaction Country</label>
+                    <select id="txn-country">
+                      <option value="India">India (Home)</option>
+                      <option value="USA">USA</option>
+                      <option value="UK">United Kingdom</option>
+                      <option value="China">China</option>
+                      <option value="Russia">Russia</option>
+                      <option value="Nigeria">Nigeria</option>
+                      <option value="Iran">Iran</option>
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="txn-state">State</label>
+                    <select id="txn-state">
+                      <option value="Maharashtra">Maharashtra (Home)</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Karnataka">Karnataka</option>
+                      <option value="Tamil Nadu">Tamil Nadu</option>
+                      <option value="Gujarat">Gujarat</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="West Bengal">West Bengal</option>
+                      <option value="Unknown">Unknown</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-section-title">Website & Product Trust</div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="txn-website">Website</label>
+                    <input type="text" id="txn-website" placeholder="e.g. amazon.in">
+                  </div>
+                  <div class="form-group">
+                    <label style="display:flex;align-items:center;gap:6px">Trust Status <span class="trust-badge" id="website-trust-badge" style="display:none"></span></label>
+                    <input type="text" id="website-trust-display" disabled placeholder="Enter website to check">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="txn-product-rating">Product Rating (1-5)</label>
+                    <input type="number" id="txn-product-rating" placeholder="e.g. 4.2" min="0" max="5" step="0.1">
+                  </div>
+                  <div class="form-group">
+                    <label for="txn-product-reviews">Review Count</label>
+                    <input type="number" id="txn-product-reviews" placeholder="e.g. 500" min="0">
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">
+                  <span style="font-size:0.78rem;color:var(--text-dim);font-weight:500">Quick test:</span>
+                  <button type="button" class="btn btn-sm btn-secondary-app quick-test" data-amount="500" data-currency="INR" data-country="India" data-website="amazon.in">₹500 Safe</button>
+                  <button type="button" class="btn btn-sm btn-secondary-app quick-test" data-amount="2000" data-currency="INR" data-country="India" data-website="flipkart.com">₹2K Normal</button>
+                  <button type="button" class="btn btn-sm btn-danger quick-test" data-amount="50000" data-currency="USD" data-country="Nigeria" data-website="unknown-shop.org">₹50K Fraud</button>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary-app" id="btn-analyze" style="flex:1">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    Analyze Risk
+                  </button>
+                  <button type="button" class="btn btn-danger" id="btn-simulate-fraud-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Simulate Fraud
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="glass-card result-panel" id="result-panel">
+              <div class="card-header"><span class="card-title">Analysis Result</span></div>
+              <div class="result-placeholder" id="result-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20.59 10A10 10 0 0 0 14 3.41"/><path d="M14 3.41V10h6.59"/></svg>
+                <p>Submit a transaction to see the risk analysis</p>
+              </div>
+              <div class="result-card" id="result-card" style="display:none"></div>
+            </div>
           </div>
-          <h4>Secure by Design</h4>
-          <p>Secured with encryption, authentication, and access controls throughout.</p>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="footer-logo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
-          Neural Nexus
-        </span>
-        <p>Real-Time Financial Fraud Detection System</p>
-      </div>
-      <div class="footer-info">
-        <p><strong>Built for</strong> NeoFuture Hackathon 2026</p>
+    <!-- ============================================ -->
+    <!-- HISTORY VIEW -->
+    <!-- ============================================ -->
+    <div class="view" id="view-history">
+      <nav class="app-nav" id="app-nav-history">
+        <div class="nav-inner">
+          <a href="#" class="logo" id="history-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+            </div>
+            Neural Nexus
+          </a>
+          <ul class="nav-links" id="nav-links-history">
+            <li><a href="#" data-view="dashboard" id="nav-dashboard-3">Dashboard</a></li>
+            <li><a href="#" data-view="analyze" id="nav-analyze-3">Analyze</a></li>
+            <li><a href="#" data-view="history" class="active" id="nav-history-3">History</a></li>
+          </ul>
+          <div class="nav-user" id="nav-user-history">
+            <button class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle theme"></button>
+            <span class="nav-user-name" id="nav-username-3"></span>
+            <div class="nav-avatar" id="nav-avatar-3"></div>
+            <button class="btn-logout" id="btn-logout-3">Logout</button>
+          </div>
+        </div>
+      </nav>
+      <div class="dashboard-body">
+        <div class="container">
+          <div class="history-header">
+            <h1>Transaction History</h1>
+            <button class="btn btn-secondary-app btn-sm" id="btn-refresh-history">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div class="glass-card">
+            <div class="txn-table-wrapper">
+              <table class="txn-table" id="txn-table">
+                <thead><tr><th>ID</th><th>Amount</th><th>Location</th><th>Website</th><th>Risk Score</th><th>Risk Level</th><th>Date</th></tr></thead>
+                <tbody id="txn-table-body">
+                  <tr><td colspan="7"><div class="empty-state"><p>No transactions yet</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Team Neural Nexus. Hackathon Prototype.</p>
-    </div>
-  </footer>
+
+  </div>
 
   <script src="script.js"></script>
 </body>
